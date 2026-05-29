@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Second I'm Gone | Getaway POC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <header class="hero">
+      <h1>One Second I'm Gone</h1>
+      <p class="tagline">
+        Tell us your vibe and budget. We hand you quirky, pre-planned escapes with one-click.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>Build My Weekend</h2>
+        <form id="preferences-form">
+          <label>
+            Total Budget ($)
+            <input id="budget" type="number" min="100" step="50" value="1200" required />
+          </label>
+
+          <label>
+            Vibe
+            <select id="vibe">
+              <option value="chill">Chill</option>
+              <option value="foodie">Foodie</option>
+              <option value="adventure">Adventure</option>
+              <option value="nightlife">Nightlife</option>
+              <option value="romantic">Romantic</option>
+            </select>
+          </label>
+
+          <label>
+            Trip Type
+            <select id="tripType">
+              <option value="solo">Solo</option>
+              <option value="couple" selected>Couple</option>
+              <option value="friends">Friends</option>
+              <option value="family">Family</option>
+            </select>
+          </label>
+
+          <label>
+            Max Travel Time
+            <select id="maxTravelHours">
+              <option value="99">Any</option>
+              <option value="2">Up to 2 hours</option>
+              <option value="4" selected>Up to 4 hours</option>
+              <option value="6">Up to 6 hours</option>
+            </select>
+          </label>
+
+          <label>
+            User Profile
+            <select id="profile">
+              <option value="new">Brand New Traveler</option>
+              <option value="beach-returner">Returning: Beach Returner</option>
+              <option value="city-returner">Returning: City Weekend Addict</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="aiMe" type="checkbox" />
+            AI Me
+          </label>
+          <p class="helper-text">Swap the polish for an honest, unhinged AI review.</p>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Find Getaways</button>
+            <button type="button" id="surprise-btn" class="btn btn-secondary">Surprise Me</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results">
+        <article class="panel">
+          <div class="section-title-wrap">
+            <h2>Recommended For You</h2>
+            <p class="section-note">Scored from your preferences + budget.</p>
+          </div>
+          <div id="recommended-cards" class="card-grid"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title-wrap">
+            <h2>Ready-Made Deals</h2>
+            <p class="section-note" id="deals-note"></p>
+          </div>
+          <div id="deal-cards" class="card-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="booking-dialog">
+      <p id="booking-message"></p>
+      <button id="close-dialog" class="btn btn-primary">Nice</button>
+    </dialog>
+
+    <dialog id="details-dialog" class="details-dialog">
+      <article class="details-shell">
+        <div class="details-media">
+          <img id="details-image" alt="Destination preview" />
+          <button id="carousel-prev" class="carousel-nav" type="button" aria-label="Previous photo">&#10094;</button>
+          <button id="carousel-next" class="carousel-nav" type="button" aria-label="Next photo">&#10095;</button>
+          <div id="carousel-count" class="carousel-count"></div>
+          <div id="carousel-dots" class="carousel-dots"></div>
+        </div>
+        <div class="details-body">
+          <div class="details-scroll">
+            <p id="details-eyebrow" class="details-eyebrow"></p>
+            <h3 id="details-title"></h3>
+            <p id="details-pitch" class="details-pitch"></p>
+            <section class="details-why-wrap">
+              <h4>Why This Matches You</h4>
+              <ul id="details-why"></ul>
+            </section>
+            <div class="details-grid">
+              <section>
+                <h4>Flight Snapshot</h4>
+                <p id="details-flight"></p>
+              </section>
+              <section>
+                <h4>Hotel Snapshot</h4>
+                <p id="details-hotel"></p>
+              </section>
+              <section>
+                <h4>Car Rental Snapshot</h4>
+                <p id="details-car"></p>
+              </section>
+              <section>
+                <h4>Local Sports Energy</h4>
+                <ul id="details-sports"></ul>
+              </section>
+            </div>
+            <p id="details-total-proof" class="details-total-proof"></p>
+          </div>
+          <div class="actions details-actions">
+            <button id="details-book-btn" class="btn btn-primary" type="button">Book in One Click</button>
+            <button id="close-details-dialog" class="btn btn-secondary" type="button">Back to Cards</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
